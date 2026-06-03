@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jishnu R | Web Developer</title>
+
+  <!-- Google Fonts: we load two fonts from Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5: gives us a responsive grid & ready-made components -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    /* ── CSS VARIABLES ─────────────────────────────────────────────
+       Think of these as "named colours" — change one value here
+       and it updates everywhere on the page.                        */
+    :root {
+      --blue:    #1A5276;
+      --accent:  #2E86C1;
+      --light:   #EBF5FB;
+      --dark:    #1C2833;
+      --gray:    #626567;
+      --white:   #ffffff;
+    }
+
+    /* ── RESET & BASE ───────────────────────────────────────────── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;   /* body text font */
+      color: var(--dark);
+      background: #f8f9fa;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;  /* headings font */
+    }
+
+    /* ── SMOOTH SCROLL ──────────────────────────────────────────── 
+       When a nav link is clicked, the page scrolls smoothly
+       instead of jumping.                                           */
+    html { scroll-behavior: smooth; }
+
+    /* ── NAVBAR ─────────────────────────────────────────────────── */
+    .navbar {
+      background: var(--blue);
+      padding: 14px 0;
+      position: sticky;   /* stays at top when you scroll */
+      top: 0;
+      z-index: 999;       /* sits above all other elements */
+    }
+
+    .navbar a {
+      color: #fff !important;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      margin: 0 12px;
+      transition: opacity 0.2s;  /* smooth fade on hover */
+    }
+
+    .navbar a:hover { opacity: 0.75; }
+
+    /* ── HERO SECTION ────────────────────────────────────────────── 
+       The big banner at the top of the page.                        */
+    .hero {
+      background: var(--blue);
+      color: #fff;
+      padding: 90px 0 80px;
+      text-align: center;
+    }
+
+    .hero h1 { font-size: 3rem; font-weight: 700; }
+
+    .hero p  { font-size: 1.15rem; opacity: 0.85; margin-top: 10px; }
+
+    /* The glowing pill badge under the name */
+    .hero .badge-role {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 6px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 20px;
+    }
+
+    /* Contact chips (email / phone / location) */
+    .hero .contact-chip {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border-radius: 50px;
+      padding: 5px 16px;
+      font-size: 13px;
+      margin: 6px 4px;
+    }
+
+    /* ── SECTION STYLING ─────────────────────────────────────────── */
+    section { padding: 70px 0; }
+
+    section:nth-child(even) { background: #fff; }  /* alternating bg */
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    /* Blue underline accent below each section title */
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+
+    /* ── ABOUT SECTION ───────────────────────────────────────────── */
+    .about-text { font-size: 1rem; color: #444; max-width: 680px; }
+
+    /* ── SKILLS ──────────────────────────────────────────────────── */
+    /* Each skill pill/badge */
+    .skill-badge {
+      display: inline-block;
+      background: var(--light);
+      color: var(--blue);
+      border: 1px solid #AED6F1;
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      margin: 5px 4px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .skill-category { font-weight: 600; color: var(--gray); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 18px 0 6px; }
+
+    /* ── EXPERIENCE CARD ─────────────────────────────────────────── */
+    .exp-card {
+      background: #fff;
+      border-left: 4px solid var(--accent);  /* blue left border accent */
+      border-radius: 0 12px 12px 0;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .exp-card h4 { color: var(--blue); font-size: 1.1rem; }
+
+    .exp-card .company { color: var(--gray); font-size: 0.9rem; margin-bottom: 12px; }
+
+    /* ── PROJECT CARDS ───────────────────────────────────────────── */
+    .project-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid #D6EAF8;
+      padding: 26px;
+      height: 100%;
+      transition: transform 0.2s, box-shadow 0.2s;  /* smooth hover lift */
+    }
+
+    /* Card lifts up when you hover over it */
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 28px rgba(26,82,118,0.13);
+    }
+
+    .project-card h4 { color: var(--blue); font-size: 1.05rem; margin-bottom: 8px; }
+
+    .project-card p { font-size: 0.9rem; color: #555; }
+
+    /* Tech tag inside project card */
+    .tech-tag {
+      display: inline-block;
+      background: var(--light);
+      color: var(--accent);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin: 3px 2px;
+      font-weight: 500;
+    }
+
+    /* ── CERTIFICATIONS ──────────────────────────────────────────── */
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cert-item:last-child { border-bottom: none; }
+
+    /* The coloured circle icon next to each cert */
+    .cert-icon {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ── EDUCATION ───────────────────────────────────────────────── */
+    .edu-card {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 14px;
+    }
+
+    .edu-card h4 { color: var(--blue); font-size: 1rem; }
+
+    .edu-card p  { color: var(--gray); font-size: 0.88rem; margin: 2px 0 0; }
+
+    /* ── CONTACT FORM ────────────────────────────────────────────── */
+    /* The form input boxes */
+    .form-control {
+      border: 1.5px solid #D6EAF8;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(46,134,193,0.12);
+      outline: none;
+    }
+
+    /* Submit button */
+    .btn-submit {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 36px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent);
+      transform: scale(1.03);
+    }
+
+    /* ── SUCCESS MESSAGE (shown after form submit) ────────────────── */
+    #successMsg {
+      display: none;  /* hidden by default, shown by JavaScript */
+      background: #d4edda;
+      color: #155724;
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 28px 0;
+      font-size: 13px;
+    }
+
+    /* ── RESPONSIVE: mobile adjustments ─────────────────────────── 
+       @media means "apply these rules only when screen is <= 768px"  */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .navbar a { margin: 0 8px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══════════════════════════════════════════════════ -->
+  <!-- Bootstrap class "navbar" + my custom .navbar style above    -->
+  <nav class="navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <!-- Brand name on the left -->
+      <a href="#home" style="font-size:16px; font-weight:700;">Jishnu R</a>
+      <!-- Nav links on the right -->
+      <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certs</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ════════════════════════════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="badge-role">Web Developer · Fresher</div>
+      <h1>Jishnu R</h1>
+      <p>HTML · CSS · JavaScript · Bootstrap · WordPress (Learning)</p>
+      <div style="margin-top: 24px;">
+        <!-- Contact chips -->
+        <span class="contact-chip">✉ jravindranv@gmail.com</span>
+        <span class="contact-chip">📞 +91 7907813771</span>
+        <span class="contact-chip">📍 Chennai → Open to Bengaluru</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ═══════════════════════════════════════════════════ -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="about-text" style="margin-top: 20px;">
+        I'm a fresher web developer with hands-on professional experience at
+        Tata Communications Limited, where I maintained 99.9% server uptime
+        across 50+ enterprise servers and earned the <strong>Applause Program</strong>
+        recognition for outstanding accountability.
+      </p>
+      <p class="about-text" style="margin-top: 14px;">
+        I'm now channeling my technical discipline into web development —
+        building responsive websites with WordPress, HTML, CSS, JavaScript,
+        and PHP. Currently based in Chennai and willing to relocate to
+        Bengaluru.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ SKILLS ══════════════════════════════════════════════════ -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Technical Skills</h2>
+
+      <div style="margin-top: 20px;">
+        <!-- Each group has a label then badges -->
+        <div class="skill-category">Web Front-End</div>
+        <span class="skill-badge">HTML5</span>
+        <span class="skill-badge">CSS3</span>
+        <span class="skill-badge">Bootstrap 5</span>
+        <span class="skill-badge">JavaScript (ES6)</span>
+
+
+
+        <div class="skill-category">Currently Learning</div>
+        <span class="skill-badge">WordPress 🔵</span>
+        <span class="skill-badge">Elementor 🔵</span>
+        <span class="skill-badge">WP-Bakery 🔵</span>
+        <span class="skill-badge">PHP 🔵</span>
+        <span class="skill-badge">jQuery 🔵</span>
+        <span class="skill-badge">Ajax 🔵</span>
+        <span class="skill-badge">Git & GitHub 🔵</span>
+        <p style="font-size:12px; color:var(--gray); margin-top:10px;">🔵 Currently learning</p>
+
+        <div class="skill-category">Tools & OS</div>
+        <span class="skill-badge">VS Code</span>
+        <span class="skill-badge">Zabbix</span>
+        <span class="skill-badge">ServiceNow</span>
+        <span class="skill-badge">Linux (RHEL / Ubuntu)</span>
+
+        <div class="skill-category">Database</div>
+        <span class="skill-badge">MySQL (basics)</span>
+        <span class="skill-badge">Oracle DB (basics)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EXPERIENCE ══════════════════════════════════════════════ -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Work Experience</h2>
+
+      <div class="exp-card" style="margin-top: 24px;">
+        <h4>Junior Engineer</h4>
+        <p class="company">Tata Communications Limited, Chennai &nbsp;|&nbsp; June 2024 – August 2025</p>
+        <ul style="padding-left: 18px; font-size: 0.92rem; color: #444;">
+          <li>Maintained 99.9% uptime for 50+ servers across 10+ clients on 24/7 shifts.</li>
+          <li>Resolved P2 incidents within 15-minute SLA; closed 30+ L1 and several L2 tickets weekly.</li>
+          <li>Collaborated across 5+ teams to optimise server performance and support automation (auto-patch, Zabbix).</li>
+          <li>Installed and configured RHEL, Ubuntu, and SUSE OS on enterprise servers.</li>
+          <li>Awarded the <strong>Applause Program</strong> recognition from client TAM for outstanding accountability.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROJECTS ════════════════════════════════════════════════ -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+
+      <!-- Bootstrap row + col grid: 3 columns on desktop, 1 on mobile -->
+      <div class="row g-4" style="margin-top: 10px;">
+
+        <!-- Project 1 -->
+        <div class="col-md-4">
+          <div class="project-card">
+            <h4>Personal Portfolio Website</h4>
+            <p>Responsive single-page portfolio built from scratch with smooth scroll navigation, skill badges, project showcase, and a working contact form with JavaScript validation.</p>
+            <div style="margin-top: 14px;">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">Bootstrap</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="col-md-4">
+          <div class="project-card">
+            <h4>UNIX Virtual Test Lab</h4>
+            <p>Built UNIX test environments on virtual machines at Tata Communications for L1/L2 tasks — connectivity checks, log analysis, OS configuration, and incident documentation in ServiceNow.</p>
+            <div style="margin-top: 14px;">
+              <span class="tech-tag">Linux</span>
+              <span class="tech-tag">UNIX</span>
+              <span class="tech-tag">ServiceNow</span>
+              <span class="tech-tag">VM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="col-md-4">
+          <div class="project-card">
+            <h4>Oracle Practice Lab</h4>
+            <p>Set up Oracle Database on a virtual machine, created tables, executed basic SQL queries, and documented findings — reinforcing database administration fundamentals.</p>
+            <div style="margin-top: 14px;">
+              <span class="tech-tag">Oracle DB</span>
+              <span class="tech-tag">SQL</span>
+              <span class="tech-tag">VM</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CERTIFICATIONS ══════════════════════════════════════════ -->
+  <section id="certifications">
+    <div class="container">
+      <h2 class="section-title">Certifications</h2>
+      <div style="max-width: 620px; margin-top: 20px;">
+
+        <div class="cert-item">
+          <div class="cert-icon">🏆</div>
+          <div>
+            <strong>Zerto Certified Associate</strong>
+            <div style="font-size:13px; color:var(--gray);">Zerto</div>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-icon">🐧</div>
+          <div>
+            <strong>Linux Unhatched</strong>
+            <div style="font-size:13px; color:var(--gray);">Cisco Networking Academy</div>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-icon">☁️</div>
+          <div>
+            <strong>Oracle Cloud Infrastructure Certified Foundations Associate</strong>
+            <div style="font-size:13px; color:var(--gray);">Oracle</div>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-icon">📚</div>
+          <div>
+            <strong>Multiple Certifications in Computing Concepts</strong>
+            <div style="font-size:13px; color:var(--gray);">LinkedIn Learning</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EDUCATION ═══════════════════════════════════════════════ -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div style="max-width: 640px; margin-top: 20px;">
+
+        <div class="edu-card">
+          <h4>MCA (Online) — Pursuing</h4>
+          <p>SRM Institute of Science and Technology, Chennai &nbsp;|&nbsp; 2025 – 2027</p>
+        </div>
+
+        <div class="edu-card">
+          <h4>B.Sc — Electronics & Communication Systems</h4>
+          <p>Sri Krishna Arts and Science College, Coimbatore &nbsp;|&nbsp; 2021 – 2024</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══════════════════════════════════════════════════ -->
+  <section id="contact" style="background: #fff;">
+    <div class="container">
+      <h2 class="section-title">Get in Touch</h2>
+
+      <!-- max-width keeps the form from stretching too wide -->
+      <div style="max-width: 560px; margin-top: 28px;">
+        <form id="contactForm">
+
+          <!-- Name field -->
+          <div style="margin-bottom: 16px;">
+            <label style="font-size:13px; font-weight:600; color:var(--gray); display:block; margin-bottom:6px;">Your Name</label>
+            <input type="text" id="nameInput" class="form-control" placeholder="e.g. Priya Sharma" />
+          </div>
+
+          <!-- Email field -->
+          <div style="margin-bottom: 16px;">
+            <label style="font-size:13px; font-weight:600; color:var(--gray); display:block; margin-bottom:6px;">Your Email</label>
+            <input type="email" id="emailInput" class="form-control" placeholder="e.g. priya@company.com" />
+          </div>
+
+          <!-- Message field -->
+          <div style="margin-bottom: 20px;">
+            <label style="font-size:13px; font-weight:600; color:var(--gray); display:block; margin-bottom:6px;">Message</label>
+            <textarea id="msgInput" class="form-control" rows="4" placeholder="Hi Jishnu, I'd like to connect..."></textarea>
+          </div>
+
+          <!-- Submit button -->
+          <button type="submit" class="btn-submit">Send Message</button>
+
+        </form>
+
+        <!-- This div is hidden by default. JavaScript shows it after submission. -->
+        <div id="successMsg">
+          ✅ Thanks for reaching out! I'll get back to you soon.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═══════════════════════════════════════════════════ -->
+  <footer>
+    <p>© 2025 Jishnu R &nbsp;·&nbsp; Chennai, India &nbsp;·&nbsp; Open to Bengaluru</p>
+  </footer>
+
+  <!-- Bootstrap JS (needed for navbar toggle on mobile) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ══ YOUR OWN JAVASCRIPT ══════════════════════════════════════
+       This runs AFTER the whole page has loaded.
+       You will learn this in Stage 2 of your roadmap.              -->
+  <script>
+
+    // ── CONTACT FORM LOGIC ──────────────────────────────────────
+    // We "get" the form element from the page using its id="contactForm"
+    const form       = document.getElementById('contactForm');
+    const successMsg = document.getElementById('successMsg');
+
+    // "addEventListener" means: when the form is submitted, run this function
+    form.addEventListener('submit', function(event) {
+
+      // Prevent the page from reloading (default browser behaviour)
+      event.preventDefault();
+
+      // Read what the user typed into each field
+      const name  = document.getElementById('nameInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      const msg   = document.getElementById('msgInput').value.trim();
+
+      // Simple validation: if any field is empty, show an alert and stop
+      if (!name || !email || !msg) {
+        alert('Please fill in all fields.');
+        return;  // stop the function here
+      }
+
+      // If all fields are filled, hide the form and show the success message
+      form.style.display = 'none';
+      successMsg.style.display = 'block';
+    });
+
+    // ── ACTIVE NAV LINK HIGHLIGHT ───────────────────────────────
+    // This watches which section you're currently looking at
+    // and highlights the matching nav link.
+
+    // Get all sections and all nav links
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.navbar a');
+
+    // "addEventListener('scroll')" runs our function every time you scroll
+    window.addEventListener('scroll', function() {
+      let currentSection = '';
+
+      // Loop through each section to find which one is on screen
+      sections.forEach(function(section) {
+        // offsetTop = how far from the top of the page the section starts
+        const sectionTop = section.offsetTop - 80;
+        if (window.scrollY >= sectionTop) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+
+      // Loop through nav links and add/remove the 'active' style
+      navLinks.forEach(function(link) {
+        link.style.opacity = '0.6';  // dim all links
+        if (link.getAttribute('href') === '#' + currentSection) {
+          link.style.opacity = '1';  // brighten the active one
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>
